@@ -3,7 +3,7 @@
 News headlines for screener picks and trade signals.
 
 Primary source: Tiingo news API (api.tiingo.com) — ticker-specific, free tier.
-  Set TIINGO_API_KEY in Railway (already used for price data).
+  Set TIINGO_API_KEY in Railway env vars (Settings → Variables).
 Fallback: CoinDesk + CoinTelegraph + Decrypt RSS feeds — no key needed.
 
 Sentiment is inferred from headline keywords (bullish/bearish/neutral).

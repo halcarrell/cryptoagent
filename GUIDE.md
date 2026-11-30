@@ -157,7 +157,7 @@ TradingView supports direct order placement when connected to Coinbase Advanced 
 | Daily 1pm UTC | ⚡ Strong Signals alert fires if exceptional conditions detected |
 | Daily 2pm UTC | Self-test: 5 live endpoint checks, posts ✅/⚠/🔴 report to Discord |
 | Sunday 2pm UTC | Weight refitter runs, posts results to Discord |
-| Every 15 min, 06–23 UTC | Session scanner checks top picks + short-watch coins for live Binance 1H entry conditions; opens paper trades directly without waiting for a TradingView bar close |
+| Every 15 min, 06–22 UTC | Session scanner checks top picks + short-watch coins for live Binance 1H entry conditions; opens paper trades directly without waiting for a TradingView bar close |
 | Always on | Webhook server receives TradingView alerts 24/7 |
 | Always on | Every 4H at :15 UTC — live price evaluation of open paper trades |
 

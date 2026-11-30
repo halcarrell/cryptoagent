@@ -780,8 +780,8 @@ def cmd_daily(conn):
         pnl_7d = cur.fetchone()[0]
         if pnl_7d is not None:
             paper_stats["rolling_7d_pnl"] = round(pnl_7d, 2)
-    except Exception:
-        pass
+    except Exception as e:
+        print(f"[daily] Paper stats query failed (non-fatal): {e}", flush=True)
 
     # 6. Strong signal detection
     try:
