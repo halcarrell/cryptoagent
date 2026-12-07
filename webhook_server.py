@@ -236,9 +236,8 @@ def _run_opportunity_scan():
                 # cooldown window. A persistent setup (e.g. coin stuck overbought
                 # for hours) would otherwise re-fire a card every 15-min scan.
                 # Trades that actually open always notify regardless of cooldown.
-                import time as _time
                 notify_key = f"{sym_pair}-{side}"
-                now_ts = _time.time()
+                now_ts = _time_module.time()
                 last_ts = _scanner_last_notified.get(notify_key, 0)
                 in_startup = now_ts - _service_start_ts < _STARTUP_SCANNER_GRACE
                 should_notify = (decision.action == "enter"

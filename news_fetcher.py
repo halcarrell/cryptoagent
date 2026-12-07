@@ -152,6 +152,15 @@ _COIN_NAMES: dict = {
     "LISTA": ["lista dao"],
     "RENDER":["render token", "render network"],
     "ACH":   ["alchemy pay"],
+    # 2025 additions
+    "PENGU": ["pudgy penguins"],
+    "LAYER": ["solayer"],
+    "USUAL": ["usual protocol", "usual money"],
+    "KAITO": ["kaito ai", "kaito network"],
+    "ANIME": ["azuki anime", "anime token"],
+    "PROMPT": ["prompt ai"],
+    "BOME":  ["book of meme"],
+    "KMNO":  ["kamino finance"],
 }
 
 _BULLISH_RE = re.compile(
