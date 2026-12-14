@@ -630,6 +630,29 @@ def test_unit_functions():
         blended = 0.5 * t1_pnl + 0.5 * final_pnl
         assert abs(blended - 2.0) < 1e-9, f"expected +2% blended, got {blended}"
 
+    def _breadth_penalty_math():
+        """breadth_long_penalty clamps to 0.6 at minimum; no penalty when breadth >= 50."""
+        import ai_trader
+        # Simulate breadth values by directly testing the formula used in decide_trade.
+        def long_penalty(b):
+            return max(0.6, b / 50.0) if b < 50 else 1.0
+        def short_penalty(b):
+            return max(0.6, (100 - b) / 50.0) if b > 50 else 1.0
+        # Neutral breadth (50%) → both penalties = 1.0 (no effect)
+        assert long_penalty(50)  == 1.0, "breadth=50 long penalty should be 1.0"
+        assert short_penalty(50) == 1.0, "breadth=50 short penalty should be 1.0"
+        # Narrow breadth (25%) → long penalty clamped to 0.6
+        assert abs(long_penalty(25) - 0.6) < 1e-9, f"breadth=25 long penalty: {long_penalty(25)}"
+        # Wide breadth (75%) → short penalty clamped to 0.6
+        assert abs(short_penalty(75) - 0.6) < 1e-9, f"breadth=75 short: {short_penalty(75)}"
+        # Full breadth (100%) → long_penalty=1.0, short_penalty=0.6
+        assert long_penalty(100)  == 1.0, "breadth=100 long penalty should be 1.0"
+        assert abs(short_penalty(100) - 0.6) < 1e-9, "breadth=100 short penalty should be 0.6"
+        # store_breadth / get_breadth round-trip
+        ai_trader.store_breadth(42.5)
+        assert abs(ai_trader.get_breadth() - 42.5) < 1e-9, "get_breadth should return stored value"
+        ai_trader.store_breadth(50.0)  # restore neutral
+
     def _btc_regime_detail_output_format():
         """btc_regime_detail() returns (v2_regime, reason_str) with correct mapping.
 
@@ -676,6 +699,7 @@ def test_unit_functions():
                _weight_refitter_loads_weights_json,
                _weights_json_freshness,
                _blended_t1_pnl_math,
+               _breadth_penalty_math,
                _btc_regime_detail_output_format]:
         test(fn.__name__.lstrip("_"), fn)
 

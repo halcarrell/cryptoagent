@@ -945,12 +945,36 @@ Return shape: {{"action":"enter|pass","side":"long|short","entry":N,"stop":N,"ta
             decider="llm", llm_raw_response=raw_text,
         )
 
+    action_out     = data.get("action", "pass")
+    side_out       = data.get("side")
+    entry_out      = data.get("entry")
+    stop_out       = data.get("stop")
+    target_out     = data.get("target")
+    size_pct_out   = data.get("size_pct", 0)
+    confidence_out = data.get("confidence", 0)
+    reasoning_out  = data.get("reasoning", "")
+
+    # Enrich "enter" decisions with v2 Signal Engine fields (regime, conviction, thesis,
+    # signal_id, etc.) so LLM-decided trades show the same Discord card as rules-decided ones.
+    if action_out == "enter" and all([entry_out, stop_out, target_out]):
+        risk_e = abs(entry_out - stop_out)
+        rr_e   = abs(target_out - entry_out) / risk_e if risk_e > 0 else 2.0
+        v2_regime, v2_reason = btc_regime_detail()
+        rs_e = alert.get("relative_strength", "inline")
+        d = _enrich(action_out, side_out, alert.get("symbol", ""),
+                    entry_out, stop_out, target_out,
+                    size_pct_out, confidence_out, reasoning_out,
+                    v2_regime, v2_reason, ctx, rr_e, rs_e, alert_ts=bar_ts)
+        d.decider = "llm"
+        d.llm_raw_response = raw_text
+        return d
+
     return TradeDecision(
-        action=data["action"], side=data.get("side"),
+        action=action_out, side=side_out,
         symbol=alert.get("symbol", ""),
-        entry=data.get("entry"), stop=data.get("stop"), target=data.get("target"),
-        size_pct=data.get("size_pct", 0), confidence=data.get("confidence", 0),
-        reasoning=data.get("reasoning", ""),
+        entry=entry_out, stop=stop_out, target=target_out,
+        size_pct=size_pct_out, confidence=confidence_out,
+        reasoning=reasoning_out,
         decider="llm", llm_raw_response=raw_text,
     )
 
